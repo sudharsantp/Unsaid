@@ -1,0 +1,11 @@
+﻿import {chromium,expect} from '@playwright/test';
+const browser=await chromium.launch({channel:'msedge',headless:false});
+try{const a=await browser.newContext(),b=await browser.newContext();const p=await a.newPage(),q=await b.newPage();
+for(const page of [p,q]){page.on('websocket',ws=>ws.on('framereceived',f=>console.log('FRAME',f.payload)));page.on('response',async r=>{if(r.url().includes('/api/session'))console.log('SESSION',r.status(),await r.text());});page.on('console',m=>console.log('BROWSER',m.text()));page.on('framenavigated',f=>console.log('NAV',f.url()));await page.goto('http://127.0.0.1:5173/');await expect(page.locator('.location')).toContainText('Tamil Nadu');await page.locator('input[type=checkbox]').check();await expect(page.locator('.primary')).toBeEnabled();await page.locator('.primary').click();}
+for(const page of [p,q])await expect(page.locator('.status').first()).toHaveText('Connected',{timeout:20000});console.log('PASS real India/Tamil Nadu metadata, enabled CTA, two-context matchmaking');
+await p.getByRole('textbox',{name:'Message'}).fill('Hello from first browser 😀');await expect(q.getByText('Stranger is typing…')).toBeVisible();await p.getByRole('button',{name:'Send',exact:true}).click();await expect(q.locator('.message')).toHaveText('Hello from first browser 😀');
+await q.getByRole('textbox',{name:'Message'}).fill('Hello back 💛');await q.getByRole('button',{name:'Send',exact:true}).click();await expect(p.locator('.message').last()).toHaveText('Hello back 💛');console.log('PASS bidirectional messaging, emoji, typing');
+await expect(p.locator('.online')).toContainText('2 connections online');console.log('PASS online count 2');
+p.on('dialog',d=>d.accept());await p.getByRole('button',{name:'Skip',exact:false}).click();await expect(q.getByText('Stranger disconnected',{exact:true})).toBeVisible();await expect(p.getByText('Searching for a stranger',{exact:true})).toBeVisible();console.log('PASS skip separates pair');
+await q.getByRole('button',{name:'Disconnect',exact:true}).click();await expect(p.locator('.online')).toContainText('1 connections online',{timeout:15000});console.log('PASS disconnect and online count 1');
+}finally{await browser.close();}

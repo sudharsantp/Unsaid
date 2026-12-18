@@ -1,0 +1,43 @@
+name = "unsaid-api"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+[vars]
+ALLOWED_ORIGIN = "http://127.0.0.1:5173"
+LOCAL_DEV = "true"
+PUBLIC_ENABLED = "false"
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+[env.testing]
+name = "unsaid-api-testing"
+workers_dev = true
+preview_urls = false
+[env.testing.vars]
+ALLOWED_ORIGIN = "http://127.0.0.1:5173"
+LOCAL_DEV = "false"
+PUBLIC_ENABLED = "false"
+TESTING = "true"
+[[env.testing.durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+[[env.testing.migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+
+[env.production]
+name = "unsaid-api"
+workers_dev = true
+preview_urls = false
+[env.production.vars]
+ALLOWED_ORIGIN = "https://unsaid-4t1.pages.dev"
+LOCAL_DEV = "false"
+PUBLIC_ENABLED = "true"
+[[env.production.durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+[[env.production.migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]

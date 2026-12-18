@@ -1,0 +1,2 @@
+﻿import {chromium} from '@playwright/test';
+const b=await chromium.launch({channel:'msedge',headless:true});const p=await b.newPage();await p.goto('http://127.0.0.1:5173/');await p.getByRole('button',{name:'Retry',exact:true}).waitFor();if(await p.title()!=='Unsaid — Say something.')throw Error('Title mismatch');await p.getByRole('button',{name:'Retry',exact:true}).click();await p.getByRole('button',{name:'Retry',exact:true}).waitFor();console.log('PASS: actual title, friendly unavailable status, Retry returns to recoverable status');await b.close();
