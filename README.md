@@ -1,9 +1,8 @@
-# Unsaid � restricted prototype
+# Unsaid
 
-## Status
-Implemented React/TypeScript homepage and chat, responsive comic styling, legal dialogs, adult confirmation, Cloudflare Worker + SQLite Durable Object queue, WebSocket Hibernation attachments, random pairing, message/typing routing, skip, session-scoped block, basic report records, heartbeat, one-use tickets, origin and India checks, message/connection throttles and basic contact masking.
+**Live website:** [unsaid-4t1.pages.dev](https://unsaid-4t1.pages.dev/)
 
-This is an incomplete prototype, NOT a production-ready implementation of the full specification. PUBLIC_ENABLED remains false. Do not enable public access yet.
+Unsaid is an anonymous, adults-only text chat for people in India. This stabilization branch includes changes that are not yet deployed. See [AUDIT.md](AUDIT.md) for verified results and remaining release blockers.
 
 ## Local setup
 - `npm install`
